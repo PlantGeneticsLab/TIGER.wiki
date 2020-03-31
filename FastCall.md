@@ -1,5 +1,3 @@
-# FastCall
-
 ## Overview
 Superfast variant calling and genotyping for whole-genome shotgun (WGS) sequencing data. It works for species with disomic inheritance, e.g. diploid species or allopolyploid species, including both inbreds and outcrossers.
 
