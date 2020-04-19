@@ -156,7 +156,14 @@ The content of the parameter file is as follows.
 #Parameter 7: The output file in gz format
 /Users/feilu/Documents/analysisL/softwareTest/pgl/popdep/out/chr001_popdep.txt.gz
 ```
-Several addtional files of step 2 are in similar formats with those in step 1.
+Several addtional files of step 2 are in similar formats with those in step 1. The result is in the following format.
+```
+Position	Depth_Mean	Depth_SD	Depth_Mean_Standardized	Depth_SD_Standardized
+1	3.75	2.941742	0.36956343	0.28918308
+2	3.85	2.9660473	0.37865433	0.2903088
+3	4.65	3.4085112	0.4998024	0.4058317
+4	5.0	3.559026	0.5324846	0.41161376
+```
 
 ## Author
 
