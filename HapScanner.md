@@ -119,5 +119,5 @@ http://plantgeneticslab.weebly.com/
 
 ## Citation
 
-Coming soon.
+[Y. Zhou, X. Zhao, Y. Li, J. Xu, A. Bi, L. Kang, D. Xu, H. Chen, Y. Wang, Y. Wang, S. Liu, C. Jiao, H. Lu, J. Wang, C. Yin, Y. Jiao, F. Lu. (2020). Triticum population sequencing provides insights into wheat adaptation. Nature Genetics. doi:10.1038/s41588-020-00722-w](https://www.nature.com/articles/s41588-020-00722-w)
 
