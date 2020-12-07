@@ -16,12 +16,12 @@ From command line,
 
 * java -Xmx100g -jar TIGER.jar -a FastCall -p ./parameter_fastcall.txt > log.txt &   
 
-The content of the parameter file is as follows,
+The format of the parameter file is as follows,
 ```
 @App:	FastCall  
 @Author:	Fei Lu  
 @Email:	flu@genetics.ac.cn; dr.lufei@gmail.com  
-@Homepage:	https://plantgeneticslab.weebly.com/  
+@Homepage:	https://plantgeneticslab.github.io/home/  
 
 #FastCall is designed to perform SNP calling and genotyping of diploid ourcrossing/incrossing species, based on whole-genome sequencing data.  
 #To run and pipeline, the machine should have both Java 8 and samtools installed. The lib directory should stay with TIGER.jar in the same folder.  
@@ -54,13 +54,15 @@ The content of the parameter file is as follows,
 ```
 The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall/parameters_fastcall.txt).
 
+The parameter file will invoke a taxaBamMap file as its input. The taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall/taxaBamMap.txt).
+
 ## Author
 
 Fei Lu
 
 flu@genetics.ac.cn; dr.lufei@gmail.com
 
-http://plantgeneticslab.weebly.com/
+https://plantgeneticslab.github.io/home/
 
 ## Citation
 
