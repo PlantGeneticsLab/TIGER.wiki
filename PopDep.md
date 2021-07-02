@@ -55,7 +55,9 @@ The content of the parameter file is as follows.
 #Parameter 6: The output file in gz format
 /Users/feilu/Documents/analysisL/softwareTest/pgl/popdep/out/chr001_popdep.txt.gz
 ```
-One additional file is referenced in the parameter file. It is
+The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/popdep/parameters_popdep.txt). 
+
+One attached file is referenced in the parameter file. It is
 
 * taxaBam.txt  
 This file contains taxa names, and bam files. The format is as follows.
@@ -70,7 +72,7 @@ TW0065	/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/bams/TW0065.su
 TW0066	/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/bams/TW0066.sub.bam
 TW0067	/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/bams/TW0067.sub.bam
 ```
-The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/popdep/taxaBam.txt).  
+The attached file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/popdep/taxaBam.txt).  
 
 The result is in the following format.
 ```
