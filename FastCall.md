@@ -12,49 +12,35 @@ Samtools
 http://samtools.sourceforge.net/
 
 ## Usage
-From command line,
 
-* java -Xmx100g -jar TIGER.jar -a FastCall -p ./parameter_fastcall.txt > log.txt &   
+The options of FastCall are listed below.
 
-The format of the parameter file is as follows,
-```
-@App:	FastCall  
-@Author:	Fei Lu  
-@Email:	flu@genetics.ac.cn; dr.lufei@gmail.com  
-@Homepage:	https://plantgeneticslab.github.io/home/  
+-app &ensp;&nbsp; App name.
 
-#FastCall is designed to perform SNP calling and genotyping of diploid ourcrossing/incrossing species, based on whole-genome sequencing data.  
-#To run and pipeline, the machine should have both Java 8 and samtools installed. The lib directory should stay with TIGER.jar in the same folder.  
-#Command line example. java -Xmx100g -jar TIGER.jar -a FastCall -p parameter_fastcall.txt > log.txt &  
-#To specify options, please edit the the parameters below. Also, please keep the order of parameters.  
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
 
-#Parameter1:	Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as 1-based numbers (1,2,3,4,5...).  
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/ref/chr001_1Mb.fa  
+-b &ensp;&ensp;&ensp;&ensp;  Taxa bam information file, including the info about what bams are included for each taxon. The template of the file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall/taxaBamMap.txt).
 
-#Parameter2:	Taxa bam information file, including the info about what bams are included for each taxon  
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/inputfile/taxaBamMap.txt  
+-c &ensp;&ensp;&ensp;&ensp;  Combined error rate from sequencing and alignment. When the error rate is low, heterogeneous sites are more likely to be called as heterozygous, and vice versa. It is 0.05 by default.
 
-#Parameter3:	Combined error rate from sequencing and alignment. It is 0.05 by default. When the error rate is low, orginal heterozygous genotype has higher likelyhood to be heterozygous, and vice versa.  
-0.05  
+-d &ensp;&ensp;&ensp;&ensp; Individual depth ratio. This is the depth of the  lower-depth allele vs. total depth. When the threshold is low, heterogeneous sites are more likely to be called as heterozygous, and vice versa. It is 0.4 by default.
 
-#Parameter4:	P-value threshold of Mendelian segregation test. It is 1 by default. Lower threshold (e.g. 1, the test will be removed) is recommanded if rare alleles are the major interest.  
-1  
+-e &ensp;&ensp;&ensp;&ensp; P-value threshold of Mendelian segregation test. Lower threshold (e.g. 1, the test will be removed) is recommended if rare alleles are the major interest. It is 1 by default.
 
-#Parameter5:	Minor allele occurance threshhold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.  
-2  
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Minor allele occurrence threshold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.
 
-#Parameter6:	Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000)  
-1:1,200000  
+-g &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
-#Parameter7:	VCF output directory  
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/vcf  
+-h &ensp;&ensp;&ensp;&ensp; VCF output directory.
 
-#Parameter8:	Number of threads for pileup  
-32  
-```
-The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall/parameters_fastcall.txt).
+-i &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads for pileup.
 
-The parameter file will invoke a taxaBamMap file as its input. The taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall/taxaBamMap.txt).
+-j &ensp;&ensp;&ensp;&ensp;&nbsp; The path of samtools.
+
+Here is an example of running FastCall from command line,
+
+* java -Xmx100g -jar TIGER.jar -app FastCall -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.4 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &
+
 
 ## Author
 
