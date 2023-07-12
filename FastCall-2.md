@@ -1,7 +1,7 @@
 ## Overview
-Whole-genome shotgun sequencing (WGS) data are being generated rapidly for all species. High coverage sequencing data for thousands to hundreds of thousands of individuals are flooding into science communities, posing a real challenge to process and utilize the large data set efficiently. FastCall 2 is a superfast variant calling and genotyping software for WGS data, which was designed to replace the combination of [FastCall](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall) and [HapScanner](https://github.com/PlantGeneticsLab/TIGER/wiki/HapScanner). FastCall2 is optimized for easy data management and high speed. It works for species with disomic inheritance, e.g. diploid species or allopolyploid species, including both inbreds and outcrossers.
+Whole-genome shotgun sequencing (WGS) data are being generated rapidly for all species. High coverage sequencing data for thousands to hundreds of thousands of individuals are flooding into science communities, posing a real challenge to process and utilize the large data set efficiently. FastCall 2 is a superfast variant calling and genotyping software for WGS data, which was designed to replace the combination of [FastCall](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall) and [HapScanner](https://github.com/PlantGeneticsLab/TIGER/wiki/HapScanner). FastCall 2 is optimized for easy data management and high speed. It works for species with disomic inheritance, e.g. diploid species or allopolyploid species, including both inbreds and outcrossers.
 
-FastCall2 has 3 steps,
+FastCall 2 has 3 steps,
 
 1. Genetic variation discovery for individuals.
 2. Building a genetic variation library derived from variations from all individuals.
