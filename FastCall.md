@@ -37,6 +37,8 @@ The options of FastCall are listed below.
 
 -j &ensp;&ensp;&ensp;&ensp;&nbsp; The path of samtools.
 
+<br/>
+
 Here is an example of running FastCall from command line,
 
 * java -Xmx100g -jar TIGER.jar -app FastCall -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.4 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &

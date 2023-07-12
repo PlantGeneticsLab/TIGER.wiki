@@ -18,158 +18,106 @@ Samtools
 http://samtools.sourceforge.net/
 
 ## Usage
-FastCall2 has 3 steps, which is described in the overview.
+FastCall 2 has 3 steps, which is described in the overview.
 
-For **step 1**, the commandline example is
+For **step 1**, the options of are listed below.
 
-* java -Xmx100g -jar TIGER.jar -a FastCall2 -p ./parameter_fastcall2_1.txt > log.txt &
+-app &ensp;&nbsp; App name.
 
-The content of the parameter file is as follows.
+-step &ensp; Step of FastCall 2 (e.g. 1).
 
-```
-#App:	FastCall2
-#Author:	Fei Lu
-#Email:	flu@genetics.ac.cn; dr.lufei@gmail.com
-#Homepage:	https://plantgeneticslab.github.io/home/
-@Step:	1
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
 
-#FastCall2 is designed to perform SNP calling and genotyping of diploid ourcrossing/incrossing species, based on whole-genome sequencing data.
-#Different form FastCall, FastCall2 performs individual genetic variation discovery first (step 1), then build a genetic variation library of all individuals (step 2), then do genotyping by combining all the individual genotype file into a final VCF (step 3).
-#To run and pipeline, the machine should have both Java 8 and samtools installed. The lib directory should stay with TIGER.jar in the same folder.
-#Command line example. java -Xmx100g -jar TIGER.jar -a FastCall2 -p parameter_fastcall2_1.txt > log.txt &
-#To specify options, please edit the the parameters below. Also, please keep the order of parameters. 
+-b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
-#Parameter 1:	Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as 1-based numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/ref/chr001_1Mb.fa
+-c &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
 
-#Parameter 2:	Taxa bam information file, including the info about what bams are included for each taxon
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/inputfile/taxaBamMap.txt
+-d &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for variation calling. It is 20 by default.
 
-#Parameter 3:	Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
-30
+-e &ensp;&ensp;&ensp;&ensp; Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. It is 2 by default.
 
-#Parameter 4:	Minimum base quality (BQ) for a base to be used for variation calling. It is 20 by default.
-20
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR of the individual sequencing coverage will not be considered for variation discovery. It is 0.2 by default.
 
-#Parameter 5:	Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. It is 2 by default.
-2
+-g &ensp;&ensp;&ensp;&ensp; Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR of the individual sequencing coverage will not be considered for variation discovery. It is 3 by default.
 
-#Parameter 6:	Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR by the individual coverage will not be considered for variation discovery. It is 0.2 by default.
-0.2
+-h &ensp;&ensp;&ensp;&ensp; Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. It is 0.8 by default.
 
-#Parameter 7:	Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR by the individual coverage will not be considered for variation discovery. It is 3 by default.
-3
+-i &ensp;&ensp;&ensp;&ensp;&nbsp; Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. It is 0.35 by default.
 
-#Parameter 8:	Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. It is 0.8 by default.
-0.8
+-j &ensp;&ensp;&ensp;&ensp;&nbsp; Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. It is 0.2 by default.
 
-#Parameter 9:	Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. It is 0.4 by default.
-0.4
+-k &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
-#Parameter 10:	Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. It is 0.2 by default.
-0.2
+-l &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads (taxa number to be processed at the same time). It is 32 by default.
 
-#Parameter 11:	Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
-1:1,200000
+-m &ensp;&ensp;&ensp;&nbsp; Individual genotype output directory.
 
-#Parameter 12:	Number of threads (taxa number to be processed at the same time). It is 32 by default.
-32
+-n &ensp;&ensp;&ensp;&ensp; The path of samtools.
 
-#Parameter 13:	VCF output directory
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall2/ing
+<br/>
 
-#Parameter 14: The path of samtools
-/usr/local/bin/samtools
-```
-The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/parameters_fastcall2_1.txt).
+Here is an example of running step 1 of FastCall 2 from command line,
 
-The parameter file will invoke a taxaBamMap file as its input. The taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 1 -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.35 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &
 
-For **step 2**, the commandline example is
+<br/>
 
-* java -Xmx100g -jar TIGER.jar -a FastCall2 -p ./parameter_fastcall2_2.txt > log.txt &
+For **step 2**, the options of are listed below.
 
-The content of the parameter file is as follows.
-```
-#App:	FastCall2
-#Author:	Fei Lu
-#Email:	flu@genetics.ac.cn; dr.lufei@gmail.com
-#Homepage:	https://plantgeneticslab.github.io/home/
-@Step:	2
 
-#FastCall2 is designed to perform SNP calling and genotyping of diploid ourcrossing/incrossing species, based on whole-genome sequencing data.
-#Different form FastCall, FastCall2 performs individual genetic variation discovery first (step 1), then build a genetic variation library of all individuals (step 2), then do genotyping by combining all the individual genotype file into a final VCF (step 3).
-#To run and pipeline, the machine should have both Java 8 and samtools installed. The lib directory should stay with TIGER.jar in the same folder.
-#Command line example. java -Xmx100g -jar TIGER.jar -a FastCall2 -p parameter_fastcall2_1.txt > log.txt &
-#To specify options, please edit the the parameters below. Also, please keep the order of parameters. 
+-app &ensp;&nbsp; App name.
 
-#Parameter 1:	Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as 1-based numbers (1,2,3,4,5...).
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/ref/chr001_1Mb.fa
+-step &ensp; Step of FastCall 2 (e.g. 2).
 
-#Parameter 2:	Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
-1:1,200000
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
 
-#Parameter 3:	Minor allele occurance threshhold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.
-2
+-b &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
-#Parameter 4:	Number of threads (taxa number to be processed at the same time). It is 32 by default.
-32
+-c &ensp;&ensp;&ensp;&ensp; Minor allele occurrence threshold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.
 
-#Parameter 5:	Individual genotype directory
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall2/ing
+-d &ensp;&ensp;&ensp;&ensp; Number of threads (taxa number to be processed at the same time). It is 32 by default.");
 
-#Parameter 6:	Variation library directory
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall2/vLib
+-e &ensp;&ensp;&ensp;&ensp; Individual genotype directory.
 
-```
-The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/parameters_fastcall2_2.txt).
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Variation library directory.
 
-For **step 3**, the commandline example is
+<br/>
 
-* java -Xmx100g -jar TIGER.jar -a FastCall2 -p ./parameter_fastcall2_3.txt > log.txt &
+Here is an example of running step 2 of FastCall 2 from command line,
 
-The content of the parameter file is as follows.
-```
-#App:	FastCall2
-#Author:	Fei Lu
-#Email:	flu@genetics.ac.cn; dr.lufei@gmail.com
-#Homepage:	https://plantgeneticslab.github.io/home/
-@Step:	3
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 2 -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &
 
-#FastCall2 is designed to perform SNP calling and genotyping of diploid ourcrossing/incrossing species, based on whole-genome sequencing data.
-#Different form FastCall, FastCall2 performs individual genetic variation discovery first (step 1), then build a genetic variation library of all individuals (step 2), then do genotyping by combining all the individual genotype file into a final VCF (step 3).
-#To run and pipeline, the machine should have both Java 8 and samtools installed. The lib directory should stay with TIGER.jar in the same folder.
-#Command line example. java -Xmx100g -jar TIGER.jar -a FastCall2 -p parameter_fastcall2_1.txt > log.txt &
-#To specify options, please edit the the parameters below. Also, please keep the order of parameters. 
+<br/>
 
-#Parameter 1:	Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as 1-based numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/ref/chr001_1Mb.fa
+For **step 3**, the options of are listed below.
 
-#Parameter 2:	Taxa bam information file, including the info about what bams are included for each taxon
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall/inputfile/taxaBamMap.txt
+-app &ensp;&nbsp; App name.
 
-#Parameter 3:	The genetic variation library file, which is from step 2.
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall2/vLib/1_1_200001.lib.gz
+-step &ensp; Step of FastCall 2 (e.g. 3).
 
-#Parameter 4: Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000)
-1:1,200000
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
 
-#Parameter 5: Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
-0.05
+-b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
-#Parameter 6: The path of samtools
-/usr/local/bin/samtools
+-c &ensp;&ensp;&ensp;&ensp; The genetic variation library file, which is from step 2.
 
-#Parameter 7: Number of threads
-32
+-d &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
-#Parameter 8: The directory of output
-/Users/feilu/Documents/analysisL/softwareTest/pgl/fastCall2/gen/
+-e &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
 
-```
-The parameter file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/parameters_fastcall2_3.txt).
+-f &ensp;&ensp;&ensp;&ensp; The path of samtools.
 
-The parameter file will invoke a taxaBamMap file as its input. The taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
+-g &ensp;&ensp;&ensp;&ensp; Number of threads. It is 32 by default.
+
+-h &ensp;&ensp;&ensp;&ensp; The directory of VCF output.
+
+<br/>
+
+Here is an example of running step 3 of FastCall 2 from command line,
+
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 3 -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 0.05 -f /usr/local/bin/samtools -g 32 -h /gen > log.txt &
+
+<br/>
 
 ## Author
 
