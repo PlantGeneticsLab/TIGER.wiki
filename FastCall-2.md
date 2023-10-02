@@ -1,30 +1,34 @@
 ## Overview
 Whole-genome shotgun sequencing (WGS) data are being generated rapidly for all species. High coverage sequencing data for thousands to hundreds of thousands of individuals are flooding into science communities, posing a real challenge to process and utilize the large data set efficiently. FastCall 2 is a superfast variant calling and genotyping software for WGS data, which was designed to replace the combination of [FastCall](https://github.com/PlantGeneticsLab/TIGER/wiki/FastCall) and [HapScanner](https://github.com/PlantGeneticsLab/TIGER/wiki/HapScanner). FastCall 2 is optimized for easy data management and high speed. It works for species with disomic inheritance, e.g. diploid species or allopolyploid species, including both inbreds and outcrossers.
 
-FastCall 2 has 3 steps,
+FastCall 2 has 5 modules,
 
-1. Genetic variation discovery for individuals.
-2. Building a genetic variation library derived from variations from all individuals.
-3. Genotyping for all individuals. 
-
+1. **disc**. This module is used to discover genetic variations for each individual.
+2. **blib**. This module builds a genetic variation library based on the variations from all individuals.
+3. **vlib**. This module is to view the genetic variation library, converting the library file from binary format to human readable format. Module vlib is optional in FastCall 2.
+4. **clib**. This module is used to customize the genetic variation library by selecting a subset of variations from an existing library file. Module clib is optional in FastCall 2.
+5. **scan**. This module is used to genotype all individuals based on a provided genetic variation library.
+  
 ## Prerequisites
 
 Java 8
 
-http://www.oracle.com/technetwork/java/javase/overview/java8-2100321.html
+https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html
 
 Samtools
 
-http://samtools.sourceforge.net/
+https://www.htslib.org/
+
+Note: The current version of FastCall 2 was tested based on samtools-1.18. It is recommanded to install samtools-1.18. The results of FastCall 2 are not guaranteed if other version of samtools are used.
 
 ## Usage
-FastCall 2 has 3 steps, which is described in the overview.
+FastCall 2 has 5 modules, which is described in the overview.
 
-For **step 1**, the options of are listed below.
+For **disc**, the options of are listed below.
 
 -app &ensp;&nbsp; App name.
 
--step &ensp; Step of FastCall 2 (e.g. 1).
+-mod &ensp; Module name of FastCall 2.
 
 -a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
 
@@ -56,18 +60,19 @@ For **step 1**, the options of are listed below.
 
 <br/>
 
-Here is an example of running step 1 of FastCall 2 from command line,
+Here is an example of running module disc of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 1 -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.35 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod disc -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.35 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &
 
 <br/>
 
-For **step 2**, the options of are listed below.
 
+
+For **blib**, the options of are listed below.
 
 -app &ensp;&nbsp; App name.
 
--step &ensp; Step of FastCall 2 (e.g. 2).
+-mod &ensp; Module name of FastCall 2.
 
 -a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
 
@@ -75,7 +80,7 @@ For **step 2**, the options of are listed below.
 
 -c &ensp;&ensp;&ensp;&ensp; Minor allele occurrence threshold, representing the minimum number of taxa where the minor allele exist. It is 2 by default.
 
--d &ensp;&ensp;&ensp;&ensp; Number of threads (taxa number to be processed at the same time). It is 32 by default.");
+-d &ensp;&ensp;&ensp;&ensp; Number of threads (taxa number to be processed at the same time). It is 32 by default.;
 
 -e &ensp;&ensp;&ensp;&ensp; Individual genotype directory.
 
@@ -83,13 +88,57 @@ For **step 2**, the options of are listed below.
 
 <br/>
 
-Here is an example of running step 2 of FastCall 2 from command line,
+Here is an example of running module blib of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 2 -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a chr001.fa -b 1 -c 2 -d 32 -e /ing -f /vLib > log.txt &
 
 <br/>
 
-For **step 3**, the options of are listed below.
+
+
+For **vlib**, the options of are listed below.
+
+-app &ensp;&nbsp; App name.
+
+-mod &ensp; Module name of FastCall 2.
+
+-a &ensp;&ensp;&ensp;&ensp; The input genetic variation library file in binary format.
+
+-b &ensp;&ensp;&ensp;&ensp; The output genetic variation library file in text format.
+
+<br/>
+
+Here is an example of running module vlib of FastCall 2 from command line,
+
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a input.lib.gz -b output.lib.txt > log.txt &
+
+<br/>
+
+
+
+For **clib**, the options of are listed below.
+
+-app &ensp;&nbsp; App name.
+
+-mod &ensp; Module name of FastCall 2.
+
+-a &ensp;&ensp;&ensp;&ensp; The input genetic variation library file in binary format.
+
+-b &ensp;&ensp;&ensp;&ensp; The user provided file with custom positions. The template of the custom position file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/CustomPosition.txt).
+
+-c &ensp;&ensp;&ensp;&ensp; The output custom genetic variation library file.
+
+<br/>
+
+Here is an example of running module clib of FastCall 2 from command line,
+
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod clib -a input.lib.gz -b custom_positions.txt -c output_subset.lib.gz > log.txt &
+
+<br/>
+
+
+
+For **scan**, the options of are listed below.
 
 -app &ensp;&nbsp; App name.
 
@@ -103,19 +152,23 @@ For **step 3**, the options of are listed below.
 
 -d &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
--e &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
+-e &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for genotyping. It is 30 by default.
 
--f &ensp;&ensp;&ensp;&ensp; The path of samtools.
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum base quality (BQ) for a base to be used for genotyping. It is 20 by default.
 
--g &ensp;&ensp;&ensp;&ensp; Number of threads. It is 32 by default.
+-g &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
 
--h &ensp;&ensp;&ensp;&ensp; The directory of VCF output.
+-h &ensp;&ensp;&ensp;&ensp; The path of samtools.
+
+-i &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads. It is 32 by default.
+
+-j &ensp;&ensp;&ensp;&ensp;&nbsp; The directory of VCF output.
 
 <br/>
 
-Here is an example of running step 3 of FastCall 2 from command line,
+Here is an example of running module scan of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -step 3 -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 0.05 -f /usr/local/bin/samtools -g 32 -h /gen > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod scan -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 30 -f 20 -g 0.05 -h /usr/local/bin/samtools -i 32 -j /gen > log.txt &
 
 <br/>
 
