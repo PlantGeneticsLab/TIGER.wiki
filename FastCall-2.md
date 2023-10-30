@@ -34,29 +34,31 @@ For **disc**, the options of are listed below.
 
 -b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
--c &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
+-c &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
 
--d &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for variation calling. It is 20 by default.
+-d &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
 
--e &ensp;&ensp;&ensp;&ensp; Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. It is 2 by default.
+-e &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for variation calling. It is 20 by default.
 
--f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR of the individual sequencing coverage will not be considered for variation discovery. It is 0.2 by default.
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum read depth count (MDC) for variation calling, meaning that sites with depth lower than the minimum will not be taken into account for variation discovery. It is 2 by default.
 
--g &ensp;&ensp;&ensp;&ensp; Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR of the individual sequencing coverage will not be considered for variation discovery. It is 3 by default.
+-g &ensp;&ensp;&ensp;&ensp; Minimum read depth ratio (MiDR) for variation calling, meaning that sites with depth lower than the MiDR of the individual sequencing coverage will not be considered for variation discovery. It is 0.2 by default.
 
--h &ensp;&ensp;&ensp;&ensp; Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. It is 0.8 by default.
+-h &ensp;&ensp;&ensp;&ensp; Maximum read depth ratio (MaDR) for variation calling, meaning that sites with depth higher than the MaDR of the individual sequencing coverage will not be considered for variation discovery. It is 3 by default.
 
--i &ensp;&ensp;&ensp;&ensp;&nbsp; Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. It is 0.35 by default.
+-i &ensp;&ensp;&ensp;&ensp;&nbsp; Homozygous ratio (HoR) for variation calling, meaning that the depth of alternative allele is greater than HoR are considered to homozygous. It is 0.8 by default.
 
--j &ensp;&ensp;&ensp;&ensp;&nbsp; Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. It is 0.2 by default.
+-j &ensp;&ensp;&ensp;&ensp;&nbsp; Heterozygous ratio (HeR) for variation calling, meaning that the depth of alternative allele is greater than HeR and less than (1-HeR) are considered to be hets. It is 0.35 by default.
 
--k &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
+-k &ensp;&ensp;&ensp;&ensp; Third allele depth ratio (TDR) for variation calling. If the depth of the third allele is greater than TDR by the individual coverage, the site will be ignored. Otherwise, the third allele will be considered as sequencing error. It is 0.2 by default.
 
--l &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads (taxa number to be processed at the same time). It is 32 by default.
+-l &ensp;&ensp;&ensp;&ensp;&nbsp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
--m &ensp;&ensp;&ensp;&nbsp; Individual genotype output directory.
+-m &ensp;&ensp;&ensp;&nbsp; Number of threads (taxa number to be processed at the same time). It is 32 by default.
 
--n &ensp;&ensp;&ensp;&ensp; The path of samtools.
+-n &ensp;&ensp;&ensp;&ensp; Individual genotype output directory.
+
+-o &ensp;&ensp;&ensp;&ensp; The path of samtools.
 
 <br/>
 
@@ -152,17 +154,19 @@ For **scan**, the options of are listed below.
 
 -d &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
--e &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for genotyping. It is 30 by default.
+-e &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
 
--f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum base quality (BQ) for a base to be used for genotyping. It is 20 by default.
+-f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum mapping quality (MQ) for an alignment to be used for genotyping. It is 30 by default.
 
--g &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
+-g &ensp;&ensp;&ensp;&ensp; Minimum base quality (BQ) for a base to be used for genotyping. It is 20 by default.
 
--h &ensp;&ensp;&ensp;&ensp; The path of samtools.
+-h &ensp;&ensp;&ensp;&ensp; Combined error rate of sequencing and misalignment. Heterozygous read mapping are more likely to be genotyped as homozygote when the combined error rate is high.
 
--i &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads. It is 32 by default.
+-i &ensp;&ensp;&ensp;&ensp;&nbsp; The path of samtools.
 
--j &ensp;&ensp;&ensp;&ensp;&nbsp; The directory of VCF output.
+-j &ensp;&ensp;&ensp;&ensp;&nbsp; Number of threads. It is 32 by default.
+
+-k &ensp;&ensp;&ensp;&ensp; The directory of VCF output.
 
 <br/>
 
