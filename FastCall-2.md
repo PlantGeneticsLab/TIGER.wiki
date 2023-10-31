@@ -64,7 +64,7 @@ For **disc**, the options of are listed below.
 
 Here is an example of running module disc of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod disc -a chr001.fa -b taxaBamMap.txt -c 30 -d 20 -e 2 -f 0.2 -g 3 -h 0.8 -i 0.35 -j 0.2 -k 1 -l 32 -m /ing -n /usr/local/bin/samtools > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod disc -a chr001.fa -b taxaBamMap.txt -c 0 -d 30 -e 20 -f 2 -g 0.2 -h 3 -i 0.8 -j 0.35 -k 0.2 -l 1 -m 32 -n /ing -o /usr/local/bin/samtools > log.txt &
 
 <br/>
 
@@ -172,7 +172,7 @@ For **scan**, the options of are listed below.
 
 Here is an example of running module scan of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod scan -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 30 -f 20 -g 0.05 -h /usr/local/bin/samtools -i 32 -j /gen > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod scan -a chr001.fa -b taxaBamMap.txt -c /vLib/1.lib.gz -d 1 -e 0 -f 30 -g 20 -h 0.05 -i /usr/local/bin/samtools -j 32 -k /gen > log.txt &
 
 <br/>
 
