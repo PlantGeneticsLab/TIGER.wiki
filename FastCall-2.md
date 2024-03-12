@@ -144,7 +144,7 @@ For **scan**, the options of are listed below.
 
 -app &ensp;&nbsp; App name.
 
--step &ensp; Step of FastCall 2 (e.g. 3).
+-mod &ensp; Module name of FastCall 2.
 
 -a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
 
