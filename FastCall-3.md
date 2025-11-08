@@ -145,7 +145,7 @@ The template of the custom position file is available from [here](https://github
 
 Here is an example of running module clib of FastCall3 from command line,
 
-`java -Xmx 100 g -jar TIGER. Jar -app FastCall3 -mod clib -a input. Lib. Gz -b custom_positions. Txt -c output_subset. Lib. Gz > log. Txt &`
+`java -Xmx100g -jar TIGER. Jar -app FastCall3 -mod clib -a input. Lib. Gz -b custom_positions. Txt -c output_subset. Lib. Gz > log. Txt &`
 
 <br/>
 <hr/>
