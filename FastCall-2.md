@@ -19,7 +19,7 @@ Samtools
 
 https://www.htslib.org/
 
-Note: The current version of FastCall 2 was tested based on samtools-1.18. It is recommanded to install samtools-1.18. The results of FastCall 2 are not guaranteed if other version of samtools are used.
+Note: The current version of FastCall 2 was tested based on samtools-1.22. It is recommended to install samtools-1.22. The results of FastCall 2 are not guaranteed if other version of samtools are used.
 
 ## Usage
 FastCall 2 has 5 modules, which is described in the overview.
@@ -30,11 +30,11 @@ For **disc**, the options of are listed below.
 
 -mod &ensp; Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labled as numbers (1,2,3,4,5...). It is recommanded to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform variation discovery for each chromosome because loading reference genome would be much faster.
 
 -b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
--c &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
+-c &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computation, 0 is disabled and 1 is enabled. It is 0 by default.
 
 -d &ensp;&ensp;&ensp;&ensp; Minimum mapping quality (MQ) for an alignment to be used for variation calling. It is 30 by default.
 
@@ -76,7 +76,7 @@ For **blib**, the options of are listed below.
 
 -mod &ensp; Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...).
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...).
 
 -b &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1. Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
@@ -112,7 +112,7 @@ For **vlib**, the options of are listed below.
 
 Here is an example of running module vlib of FastCall 2 from command line,
 
-* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod blib -a input.lib.gz -b output.lib.txt > log.txt &
+* java -Xmx100g -jar TIGER.jar -app FastCall2 -mod vlib -a input.lib.gz -b output.lib.txt > log.txt &
 
 <br/>
 
@@ -146,7 +146,7 @@ For **scan**, the options of are listed below.
 
 -mod &ensp; Module name of FastCall 2.
 
--a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labelled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
+-a &ensp;&ensp;&ensp;&ensp; Reference genome file with an index file (.fai). The reference should be in Fasta format. Chromosomes are labeled as numbers (1,2,3,4,5...). It is recommended to use reference chromosome while perform genotyping for each chromosome because loading reference genome would be much faster.
 
 -b &ensp;&ensp;&ensp;&ensp; The taxaBamMap file contains information of taxon and its corresponding bam files. The bam file should have .bai file in the same folder. The template of the taxaBamMap file is available from [here](https://github.com/PlantGeneticsLab/TIGER/blob/master/src/pgl/app/fastCall2/taxaBamMap.txt).
 
@@ -154,7 +154,7 @@ For **scan**, the options of are listed below.
 
 -d &ensp;&ensp;&ensp;&ensp; Chromosome or region on which genotyping will be performed (e.g. chromosome 1 is designated as 1, Region 1bp to 100000bp on chromosome 1 is 1:1,100000).
 
--e &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computaiton, 0 is diabled and 1 is enbabled. It is 0 by default.
+-e &ensp;&ensp;&ensp;&ensp; The switch of base alignment quality (BAQ) computation, 0 is disabled and 1 is enabled. It is 0 by default.
 
 -f &ensp;&ensp;&ensp;&ensp;&nbsp; Minimum mapping quality (MQ) for an alignment to be used for genotyping. It is 30 by default.
 
